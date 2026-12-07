@@ -1,47 +1,43 @@
 # dmf-lab-0208
 
-I design and run real-world control systems: home automation, energy, and Technische Alternative (TA) programming. Most of the code is written with [Grok Build](https://grok.com), reviewed, and shipped in small lots.
+I design and run real-world control systems: home automation, energy and Technische Alternative (TA) programming. The code is written with the Grok tools, reviewed, and shipped in small lots.
 
 [X / @Dmf0208](https://x.com/Dmf0208)
 
-## cpu_m — house automation, Melissano (Italy)
+## Projects
 
-A Revolution Pi (Linux, Modbus) runs the house: energy, air conditioning, blinds, lighting, irrigation and security. Machine learning sits at the core — the house predicts instead of only reacting.
+| Project | What it is |
+| --- | --- |
+| [cpu-m-home-automation](https://github.com/dmf-lab-0208/cpu-m-home-automation) | **cpu_m**: house automation on a Revolution Pi (energy, air conditioning, blinds, lighting, irrigation) over Modbus. Architecture, plus self-contained Python modules with unit tests: PV / battery horizon forecast, energy decision engine, blinds logic, sun model, circadian lighting, Modbus register map and reader. |
+| [shelly-scripts](https://github.com/dmf-lab-0208/shelly-scripts) | Shelly scripts I run on my own devices: a night passage light driven by a camera webhook, and weather-based garden irrigation. |
 
-- **Energy ML** — a pipeline learns consumption, solar production and comfort patterns, and its outputs drive how the AC units are switched.
-- **Predictive AC gate** — each start is decided from a corrected PV forecast (P50), so surplus solar is stored as cold or heat rather than wasted.
-- **Thermal models** of the building anticipate comfort needs.
-- **Arbiter** — a new energy arbiter runs in shadow mode first and is checked against real data before it is allowed to act.
-- **Ten blinds** — wind, rain and presence rules, plus presence simulation when the house is empty.
-- **Irrigation** — orchard and hedge zones, scheduled from a TA irradiance sensor (via the C.M.I.), weather and heatwave rules.
-- **Hot water** — storage from PV surplus.
+## What cpu_m does
 
-The RevPi code stays private ([overview](https://github.com/dmf-lab-0208/cpu-m-home-automation)). Public scripts live in [shelly-scripts](https://github.com/dmf-lab-0208/shelly-scripts).
+- **Predicts instead of only reacting.** A six-hour PV, load and battery forecast decides when flexible loads (air conditioning, water heating, laundry, irrigation) may run, so surplus solar is used rather than exported.
+- **Explains its decisions.** Each action carries a reason; plans are logged and can be replayed on recorded data.
+- **Shadow mode.** New decision logic runs next to the live one and is compared with real data before it is allowed to act.
+- **Blinds, lighting and irrigation** follow explicit rules: wind and rain protection, sun position and facade exposure, a circadian light curve, and weather-based watering.
 
-## Shelly scripts I write myself
+## Stack
 
-On top of the RevPi I write Shelly scripts, scenes and webhooks:
+| Area | Tools |
+| --- | --- |
+| Controller | Revolution Pi (Linux), Python 3, `asyncio`, pymodbus |
+| Field bus | Modbus TCP, Technische Alternative C.M.I., UVR controllers |
+| Devices | Shelly (Shelly Script / mJS), UniFi Protect |
+| Quality | pytest, small tagged lots, code audit before every merge |
+| AI tooling | Grok Build TUI, Grok CLI, Grok Bot, Grok on the web and mobile |
 
-- lighting scenes, a night mode, and presence-driven lighting
-- night passage lighting triggered by UniFi Protect webhooks, with a sun-based night window (Italy, and a second home in Toulouse)
-- weather-based garden irrigation on a Shelly relay (ET0, rain and temperature)
+## How I build with Grok
 
-## Technische Alternative — with Techny
+I use the Grok tools together:
 
-I program TA devices (UVR610, C.M.I., related modules) with **Techny**, a specialised Grok Bot for TAPPS2 / C.M.I. work. Programs are built in TAPPS2, checked in the official simulator, and exported as `.dat` before anything is loaded on a controller.
+- **Grok Build TUI** (the new terminal interface) and **Grok CLI**: the RevPi code is written with Grok Build, in small tagged lots.
+- **Grok Bot**: a team of about twenty specialised agents: domain experts (energy, blinds, lighting, irrigation, security), **Techny** for Technische Alternative programming (TAPPS2, C.M.I.), an ops agent that deploys to the RevPi, agents that audit code, and a chief agent that dispatches the work.
+- **Grok on the web and in the mobile apps**, alongside the terminal tools.
 
-Recent work includes hammam control (UVR610 + SLE10), an outdoor *bisse* (irrigation channel) on a UVR610, C.M.I. integration (JSON API and Modbus toward the RevPi), and the irradiance sensor that feeds irrigation at cpu_m. I also use the same toolchain on other UVR610 / C.M.I. installations (spa and plant rooms).
+Each lot is reviewed by a separate audit agent, merged only after my approval, and deployed with a backup and a log check. New decision logic runs in shadow mode first.
 
-## How I build
+## Technische Alternative
 
-All of this is written with Grok Build and shipped in small tagged lots. Each lot is reviewed, merged and deployed with a backup and a log check.
-
-A team of more than 20 specialised **Grok Bots** sits around that workflow:
-
-- domain experts for energy, blinds, lighting, security, irrigation and thermal modelling
-- **Techny**, for Technische Alternative programming
-- two code auditors, who review every branch and every Shelly script
-- an ops bot that deploys to the RevPi
-- a chief bot that dispatches the work
-
-I use Grok every day on a long-running production system that mixes ML, embedded scripting and multi-agent workflows.
+I program TA devices (UVR610, C.M.I., related modules) with Techny. Programs are built in TAPPS2, checked in the official simulator and exported as `.dat` before anything is loaded on a controller. Recent work includes hammam control (UVR610 + SLE10), an outdoor *bisse* (irrigation channel), and the C.M.I. integration (JSON API and Modbus toward the RevPi). TA programs stay with the installations they belong to and are not published.
