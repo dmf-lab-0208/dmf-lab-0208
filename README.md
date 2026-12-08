@@ -1,6 +1,6 @@
 # dmf-lab-0208
 
-I design, install and run real-world control systems, for my own homes and for clients: home automation, energy, UniFi networks and Technische Alternative (TA) programming. The code is written with the Grok tools, reviewed, and shipped in small lots.
+I design, install and run real-world control systems, for my own homes and for other projects: home automation, energy, UniFi networks and Technische Alternative (TA) programming. The code is written with the Grok tools, reviewed, and shipped in small lots.
 
 [X / @Dmf0208](https://x.com/Dmf0208)
 
@@ -25,7 +25,7 @@ I design, install and run real-world control systems, for my own homes and for c
 | Controller | Revolution Pi (Linux), Python 3, `asyncio`, pymodbus |
 | Field bus | Modbus TCP, Technische Alternative C.M.I., UVR controllers |
 | Devices | Shelly (Shelly Script / mJS), UniFi Protect |
-| Networking | UniFi Network, for my own sites and client sites |
+| Networking | UniFi Network, for my own sites and other projects |
 | Quality | pytest, small tagged lots, code audit before every merge |
 | AI tooling | Grok Build TUI, Grok CLI, Grok Bot, Grok on the web and mobile |
 
@@ -43,6 +43,6 @@ Each lot is reviewed by a separate audit agent, merged only after my approval, a
 
 I program TA devices (UVR610, C.M.I., related modules) with Techny. Programs are built in TAPPS2, checked in the official simulator and exported as `.dat` before anything is loaded on a controller. Recent work includes hammam control (UVR610 + SLE10), an outdoor *bisse* (irrigation channel), and the C.M.I. integration (JSON API and Modbus toward the RevPi). TA programs stay with the installations they belong to and are not published.
 
-## For clients
+## Other projects
 
-Besides my own homes, I build the same kind of systems for clients: home and building automation, Shelly devices, UniFi networks (Network and Protect) and TA control. Client code and configurations stay private.
+Besides my own homes, I build the same kind of systems for other projects: home and building automation, Shelly devices, UniFi networks (Network and Protect) and TA control. That code and those configurations stay private.
